@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e14">
+<title>Bindex | به‌زودی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--accent:#009ACE;--accent2:#31b9e8;--bg:#080e14;--line:rgba(255,255,255,.08);--muted:#91a3b1}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(0,154,206,.2),transparent 40%),radial-gradient(ellipse at 10% 90%,rgba(139,92,246,.12),transparent 40%),var(--bg);color:#f4f8fb;font-family:Vazirmatn,sans-serif;overflow-x:hidden;display:grid;place-items:center;padding:30px 16px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle,#000,transparent 75%)}
+a{color:inherit;text-decoration:none}
+.box{position:relative;width:min(760px,100%);text-align:center;padding:48px 34px;border:1px solid #1b5268;border-radius:28px;background:linear-gradient(120deg,#0c2939,#0b1b28 55%,#101b26);overflow:hidden;box-shadow:0 30px 80px #000a}
+.box:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid #16b5e933;left:-130px;top:-160px;box-shadow:0 0 0 45px #16b5e90a,0 0 0 90px #16b5e906}
+.box:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#009ace35;filter:blur(80px);right:-60px;bottom:-110px}
+.box>*{position:relative;z-index:1}
+.logo{width:74px;height:74px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(145deg,#10b8ec,#0075a7);display:grid;place-items:center;font-size:34px;box-shadow:0 12px 36px #009ace55;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px) rotate(-5deg)}}
+.name{font:700 30px "Space Grotesk";letter-spacing:-1px}.name b{color:var(--accent2)}
+.badge{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;padding:7px 14px;border:1px solid #009ace55;background:#009ace18;border-radius:30px;color:#67d5f7;font-size:12px;font-weight:700}
+.badge i{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+h1{font-size:clamp(30px,6vw,50px);line-height:1.4;margin:10px 0 10px;font-weight:900}
+h1 span{background:linear-gradient(90deg,#31b9e8,#a78bfa,#34d399,#31b9e8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g 6s linear infinite}
+@keyframes g{to{background-position:-300% 0}}
+p.lead{color:#a9bac5;font-size:14px;line-height:2.1;max-width:520px;margin:0 auto 26px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:0 auto 28px;direction:ltr}
+.cd div{background:#009ace14;border:1px solid #009ace40;border-radius:16px;padding:16px 4px}
+.cd b{display:block;font:700 32px "Space Grotesk"}.cd small{font-size:10px;color:#8fa2b0}
+.prog{max-width:460px;margin:0 auto 28px;text-align:right}
+.prog .top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.prog .top b{color:#fff}
+.bar{height:10px;border-radius:10px;background:#ffffff0f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(270deg,var(--accent),#8b5cf6);box-shadow:0 0 14px var(--accent);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.todo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.todo span{font-size:11px;padding:7px 13px;border-radius:30px;border:1px solid var(--line);background:#ffffff08;color:#b5c4ce}
+.todo .ok{border-color:#34d39955;color:#53d6a0;background:#1a8a5a1a}
+.socials{display:flex;gap:10px;justify-content:center}
+.socials a{width:44px;height:44px;border:1px solid var(--line);border-radius:13px;display:grid;place-items:center;color:#a8bdc9;transition:.2s}
+.socials a:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
+.foot{margin-top:26px;font-size:11px;color:#657986}
+
+.cd {display:none}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="logo"><i class="fa-solid fa-gamepad"></i></div>
+  
+  <h1>یه چیز خفن<br><span>در راهه!</span></h1>
+  <p class="lead">داریم کامیونیتی گیمینگ ایرانی رو برات آماده می‌کنیم؛ جایی برای پیدا کردن هم‌تیمی، گپ دربارهٔ بازی‌ها و رویدادهای هیجان‌انگیز. خیلی زود می‌بینیمت!</p>
+
+  <div class="cd" id="cd" ><div><b>00</b><small>روز</small></div><div><b>00</b><small>ساعت</small></div><div><b>00</b><small>دقیقه</small></div><div><b>00</b><small>ثانیه</small></div></div>
+
+  <div class="prog"><div class="top"><span>پیشرفت ساخت سایت</span><b id="pc">۰٪</b></div><div class="bar"><i id="bar"></i></div></div>
+
+  <div class="socials">
+    <a href="https://t.me/bindexgaming" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+    <a href="https://instagram.com/bindexgaming" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+  <div class="foot">© 2026 Bindex · ساخته‌شده با <i class="fa-solid fa-heart" style="color:#009ace"></i> برای گیمر های ایرانی</div>
+</main>
+<script>
+// ===== تنظیمات: این دو تا رو خودت عوض کن =====
+const LAUNCH = new Date('2027-01-15T18:00:00'); // تاریخ بازگشایی
+const PROGRESS = 43;                            // درصد پیشرفت (۰ تا ۱۰۰)
+// =============================================
+const b=[...document.querySelectorAll('#cd b')];
+function tick(){let s=Math.max(0,Math.floor((LAUNCH-new Date())/1000));
+const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+b.forEach((e,i)=>e.textContent=String(v[i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+setTimeout(()=>{document.getElementById('bar').style.width=PROGRESS+'%';document.getElementById('pc').textContent=PROGRESS.toLocaleString('fa-IR')+'٪'},300);
+</script>
+</body>
+</html>
