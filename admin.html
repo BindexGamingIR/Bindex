@@ -625,13 +625,12 @@ tr:last-child td{border-bottom:0}
 
 <div class="toast" id="toast"></div>
 
-<script src="/build-config.js"></script>
 <script>
 (() => {
 'use strict';
 
-const SUPABASE_URL = window.BINDEX_CONFIG.SUPABASE_URL;
-const SUPABASE_KEY = window.BINDEX_CONFIG.SUPABASE_KEY;
+const SUPABASE_URL = 'https://hlescjwegrtvwgtqsemm.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_9rR5jxE8CFQJMm-oy74wOw_VRtHgguY';
 const AUTH_URL = './auth.html';
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);

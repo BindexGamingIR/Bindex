@@ -10,20 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function () {
-  var ok = location.hash === '#testodev';
-  try {
-    if (ok) localStorage.setItem('bx-dev', '1');
-    else ok = localStorage.getItem('bx-dev') === '1';
-  } catch (e) {}
-  if (!ok) {
-    document.documentElement.style.display = 'none';
-    location.replace('coming-soon.html');
-  }
-})();
-</script>
-  <style>
+<style>
 :root{--accent:#009ACE;--accent2:#31b9e8;--bg:#080e14;--panel:#0e1821;--panel2:#111f2a;--line:rgba(255,255,255,.075);--muted:#91a3b1;--white:#f4f8fb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(0,154,206,.16),transparent 34%),radial-gradient(ellipse at 5% 45%,rgba(0,154,206,.07),transparent 28%),var(--bg);color:var(--white);font-family:Vazirmatn,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 80%);z-index:-1}
@@ -344,7 +331,7 @@ footer{border-top:1px solid var(--line);background:#060b10;padding:35px 0 22px}.
   <a href="#servers">سرورها</a>
 
   <div class="auth-area" id="authArea">
-    <a class="btn btn-primary" href="https://bindexgaming.ir/auth.html">
+    <a class="btn btn-primary" href="https://tutworks09-dev.github.io/Bindex/auth.html">
    ورود / ثبت‌نام
     </a>
   </div>
@@ -383,11 +370,11 @@ footer{border-top:1px solid var(--line);background:#060b10;padding:35px 0 22px}.
 <script src="https://www.zarinpal.com/webservice/TrustCode" type="text/javascript"></script>
 </div></div><div class="footer-col"><h4>کامیونیتی</h4><a href="#community">تالار گفتگو</a><a href="#games">بازی‌ها</a><a href="#events">رویدادها</a></div><div class="footer-col"><h4>دسترسی سریع</h4><a href="#home">صفحه اصلی</a><a href="#servers">سرورها</a><a href="#join">عضویت</a></div><div class="footer-col"><h4>بیشتر</h4><a href="#join">قوانین کامیونیتی</a><a href="#join">تماس با ما</a><a href="#join">پشتیبانی</a></div></div><div class="copyright"><span>© 2026 Bindex. تمامی حقوق محفوظ است.</span><span>ساخته‌شده برای گیمرهای ایرانی <i class="fa-solid fa-heart" style="color:#009ace"></i></span></div></div></footer>
 <div class="toast" id="toast">این بخش در نسخه نمایشی فعال نیست.</div>
-<script src="/build-config.js"></script>
 
 <script>
-const SUPABASE_URL = window.BINDEX_CONFIG.SUPABASE_URL;
-const SUPABASE_KEY = window.BINDEX_CONFIG.SUPABASE_KEY;
+const SUPABASE_URL = 'https://hlescjwegrtvwgtqsemm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9rR5jxE8CFQJMm-oy74wOw_VRtHgguY';
+
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY,
@@ -493,7 +480,7 @@ async function updateNavbar(user) {
       </a>
 
       <a class="btn btn-soft"
-         href="https://bindexgaming.ir/auth.html">
+         href="https://tutworks09-dev.github.io/Bindex/auth.html">
         ورود / ثبت‌نام
       </a>
     `;

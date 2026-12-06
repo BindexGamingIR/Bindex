@@ -528,9 +528,8 @@ pattern="[0-9]{8}"
 <footer>© 2026 BINDEX — تمام حقوق محفوظ است.</footer>
     
     
-            <script src="/build-config.js"></script>
-           <script>
-
+            
+            <script>
 (() => {
   'use strict';
 
@@ -538,10 +537,14 @@ pattern="[0-9]{8}"
   // SUPABASE CONFIG
   // ==============================
 
-  const SUPABASE_URL = window.BINDEX_CONFIG.SUPABASE_URL;
-const SUPABASE_KEY = window.BINDEX_CONFIG.SUPABASE_KEY;
+  const SUPABASE_URL =
+    'https://hlescjwegrtvwgtqsemm.supabase.co';
+
+  const SUPABASE_KEY =
+    'sb_publishable_9rR5jxE8CFQJMm-oy74wOw_VRtHgguY';
+
   const SITE_URL =
-    'https://bindexgaming.ir';
+    'https://tutworks09-dev.github.io/Bindex';
 
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
