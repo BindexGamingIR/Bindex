@@ -10,7 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
+<script>
+(function () {
+  var ok = location.hash === '#testodev';
+  try {
+    if (ok) localStorage.setItem('bx-dev', '1');
+    else ok = localStorage.getItem('bx-dev') === '1';
+  } catch (e) {}
+  if (!ok) {
+    document.documentElement.style.display = 'none';
+    location.replace('coming-soon.html');
+  }
+})();
+</script>
+  <style>
 :root{--accent:#009ACE;--accent2:#31b9e8;--bg:#080e14;--panel:#0e1821;--panel2:#111f2a;--line:rgba(255,255,255,.075);--muted:#91a3b1;--white:#f4f8fb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(0,154,206,.16),transparent 34%),radial-gradient(ellipse at 5% 45%,rgba(0,154,206,.07),transparent 28%),var(--bg);color:var(--white);font-family:Vazirmatn,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 80%);z-index:-1}
