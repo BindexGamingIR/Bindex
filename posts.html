@@ -586,11 +586,11 @@ footer {
 </footer>
 
 <div class="toast" id="toast"></div>
+<script src="/build-config.js"></script>
 
 <script>
-const SUPABASE_URL = 'https://hlescjwegrtvwgtqsemm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_9rR5jxE8CFQJMm-oy74wOw_VRtHgguY';
-
+const SUPABASE_URL = window.BINDEX_CONFIG.SUPABASE_URL;
+const SUPABASE_KEY = window.BINDEX_CONFIG.SUPABASE_KEY;
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
