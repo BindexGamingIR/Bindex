@@ -14,10 +14,9 @@ const config = `window.BINDEX_CONFIG = Object.freeze({
   SUPABASE_KEY: ${JSON.stringify(key)}
 });`;
 
-fs.writeFileSync(
-  path.join(process.cwd(), 'build-config.js'),
-  config
-);
+const outputPath = path.join(process.cwd(), 'build-config.js');
 
-console.log('BINDEX Supabase config generated successful
-            ly.');
+fs.writeFileSync(outputPath, config, 'utf8');
+
+console.log('BINDEX Supabase config generated successfu
+            lly.');
