@@ -1,11 +1,12 @@
 
 const fs = require('fs');
+const path = require('path');
 
 const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_KEY;
 
 if (!url || !key) {
-  throw new Error('Missing Supabase environment variables');
+  throw new Error('Missing SUPABASE_URL or SUPABASE_KEY');
 }
 
 const config = `window.BINDEX_CONFIG = Object.freeze({
@@ -13,5 +14,10 @@ const config = `window.BINDEX_CONFIG = Object.freeze({
   SUPABASE_KEY: ${JSON.stringify(key)}
 });`;
 
-fs.mkdirSync('public', { recursive: true });
-fs.writeFileSync('public/build-config.js', config);
+fs.writeFileSync(
+  path.join(process.cwd(), 'build-config.js'),
+  config
+);
+
+console.log('BINDEX Supabase config generated successful
+            ly.');
