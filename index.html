@@ -383,11 +383,11 @@ footer{border-top:1px solid var(--line);background:#060b10;padding:35px 0 22px}.
 <script src="https://www.zarinpal.com/webservice/TrustCode" type="text/javascript"></script>
 </div></div><div class="footer-col"><h4>کامیونیتی</h4><a href="#community">تالار گفتگو</a><a href="#games">بازی‌ها</a><a href="#events">رویدادها</a></div><div class="footer-col"><h4>دسترسی سریع</h4><a href="#home">صفحه اصلی</a><a href="#servers">سرورها</a><a href="#join">عضویت</a></div><div class="footer-col"><h4>بیشتر</h4><a href="#join">قوانین کامیونیتی</a><a href="#join">تماس با ما</a><a href="#join">پشتیبانی</a></div></div><div class="copyright"><span>© 2026 Bindex. تمامی حقوق محفوظ است.</span><span>ساخته‌شده برای گیمرهای ایرانی <i class="fa-solid fa-heart" style="color:#009ace"></i></span></div></div></footer>
 <div class="toast" id="toast">این بخش در نسخه نمایشی فعال نیست.</div>
+<script src="/build-config.js"></script>
 
 <script>
-const SUPABASE_URL = 'https://hlescjwegrtvwgtqsemm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_9rR5jxE8CFQJMm-oy74wOw_VRtHgguY';
-
+const SUPABASE_URL = window.BINDEX_CONFIG.SUPABASE_URL;
+const SUPABASE_KEY = window.BINDEX_CONFIG.SUPABASE_KEY;
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY,
