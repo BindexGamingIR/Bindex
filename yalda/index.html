@@ -1,0 +1,759 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b2b">
+<title>شب یلدای بایندکس | BindexGaming</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{--blue:#009ACE;--navy:#071b2b;--red:#ed3152;--cream:#fff0d6}
+*{box-sizing:border-box}
+
+body{
+margin:0;min-height:100vh;
+background:radial-gradient(ellipse at 50% -20%,#123b53 0,#091e30 48%,#050f1c 100%);
+color:#f7fbff;font-family:Vazirmatn,system-ui,sans-serif;overflow-x:hidden
+}
+
+.ambient{position:fixed;border-radius:50%;filter:blur(90px);opacity:.2;pointer-events:none}
+.ambient-one{width:300px;height:300px;background:#009ace;top:15%;left:-120px}
+.ambient-two{width:280px;height:280px;background:#e52c4e;right:-130px;bottom:5%}
+
+.shell{width:min(920px,calc(100% - 32px));margin:auto;position:relative;padding:22px 0 18px}
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;direction:ltr}
+.brand b{font-size:17px;letter-spacing:1px}
+.brand b span{color:#27b9e7}
+.brand small{display:block;font-size:9px;letter-spacing:4px;color:#8aa8b9;margin-top:-3px}
+.event-pill{border:1px solid #ffffff20;background:#ffffff0b;border-radius:30px;padding:8px 14px;font-size:12px;color:#f5d6a5}
+.pulse{display:inline-block;width:7px;height:7px;background:#f04b62;border-radius:50%;margin-left:7px;box-shadow:0 0 12px #ff4966}
+
+.intro{text-align:center;padding:35px 0 23px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#42c7ed;font-weight:800;direction:ltr}
+.intro h1{font-size:clamp(29px,5vw,47px);margin:7px 0 5px;font-weight:900;letter-spacing:-1.5px}
+.intro h1 em{font-style:normal;color:#ff526d;text-shadow:0 4px 24px #e72c4e55}
+.intro p{margin:0;color:#9eb5c5;font-size:13px}
+
+.game-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.game-select-btn{border:1px solid #ffffff20;background:#ffffff09;color:#a9c2d1;border-radius:14px;padding:13px 7px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.game-select-btn:hover{border-color:#009ace88;transform:translateY(-2px)}
+.game-select-btn.active{color:white;border-color:#ed3152aa;background:linear-gradient(120deg,#ed315230,#009ace18);box-shadow:0 5px 22px #ed315220}
+.game-emoji{font-size:19px;margin-left:5px;vertical-align:middle}
+
+.game-card{border:1px solid #ffffff20;background:linear-gradient(145deg,#102b40dd,#091b2ddd);border-radius:22px;padding:14px;box-shadow:0 22px 70px #0006,inset 0 1px #ffffff12}
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 2px 12px}
+.stat{background:#ffffff09;border:1px solid #ffffff0d;border-radius:12px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+.stat-label{font-size:11px;color:#94adbd}
+.stat strong{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+.timer-stat strong{color:#ffcf80}
+
+.arena{height:clamp(330px,52vw,450px);min-height:330px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(180deg,#0d304b 0%,#174b65 55%,#0d3449 100%);isolation:isolate;touch-action:manipulation}
+.arena:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#5dc8e51c,transparent 58%),linear-gradient(90deg,#061a2b30,transparent 30%,transparent 70%,#061a2b30);z-index:-1}
+.arena-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 28% 32%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 76% 16%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 88% 40%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 55% 11%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 43% 42%,#fff 50%,transparent 60%);opacity:.55}
+.moon{position:absolute;top:34px;right:13%;width:48px;height:48px;border-radius:50%;background:#ffe5a8;box-shadow:0 0 35px #ffe5a855}
+.hill{position:absolute;bottom:-80px;width:120%;height:150px;border-radius:50% 50% 0 0}
+.hill-back{background:#0b293c;left:-15%;bottom:-95px}
+.hill-front{background:#092235;left:-5%;bottom:-120px}
+.ground-glow{position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(0deg,#071b2b88,transparent)}
+.lantern{position:absolute;top:90px;color:#ffce85;font-size:22px;text-shadow:0 0 20px #ffc66a;opacity:.7}
+.lantern-left{left:8%}.lantern-right{right:8%;top:145px}
+
+.overlay{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;background:#0618278c;backdrop-filter:blur(5px)}
+.overlay.hidden{display:none}
+.overlay-icon{font-size:43px;filter:drop-shadow(0 5px 15px #f0445c66)}
+.overlay h2{font-size:26px;margin:6px 0}
+.overlay p{max-width:330px;color:#c1d1dc;font-size:12px;line-height:2;margin:0 0 16px}
+.primary-btn{border:0;border-radius:11px;padding:11px 25px;background:linear-gradient(110deg,#ed3152,#ff665f);color:white;font-family:inherit;font-weight:800;font-size:14px;box-shadow:0 8px 24px #ed315255;cursor:pointer;transition:.15s}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+.pomegranate{position:absolute;z-index:2;width:43px;height:47px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 7px 5px #06111b66);transform-origin:center;animation:sway 1.8s ease-in-out infinite alternate;touch-action:manipulation}
+.pomegranate .fruit{display:block;width:100%;height:100%;position:relative;background:radial-gradient(circle at 32% 25%,#ff8290 0 6%,#ed3554 23%,#a70e35 75%);border-radius:48% 48% 46% 46%;clip-path:polygon(50% 0,61% 9%,75% 4%,78% 16%,91% 19%,100% 42%,94% 72%,75% 94%,50% 100%,24% 94%,6% 73%,0 43%,10% 18%,25% 12%,37% 9%)}
+.pomegranate .crown{position:absolute;top:-4px;left:15px;width:14px;height:11px;background:#d82449;clip-path:polygon(0 100%,12% 0,38% 55%,55% 0,78% 60%,100% 10%,87% 100%)}
+@keyframes sway{from{rotate:-7deg}to{rotate:7deg}}
+
+.pop{position:absolute;z-index:4;pointer-events:none;font-size:21px;animation:pop .45s ease-out forwards}
+@keyframes pop{0%{opacity:1;transform:scale(.4)}60%{opacity:1;transform:scale(1.4) rotate(25deg)}100%{opacity:0;transform:scale(.4) translateY(-30px)}}
+.float-score{position:absolute;z-index:4;pointer-events:none;color:#ffe08b;font-weight:900;text-shadow:0 2px 8px #000;animation:floatup .75s ease-out forwards}
+@keyframes floatup{to{opacity:0;transform:translateY(-45px)}}
+.countdown{position:absolute;z-index:4;top:42%;left:0;right:0;text-align:center;font-size:68px;font-weight:900;color:white;text-shadow:0 0 25px #39c9f4;pointer-events:none}
+.combo{position:absolute;z-index:4;top:15px;left:18px;color:#ffe08b;font-weight:900;font-size:13px;pointer-events:none}
+
+/* هندوانه کلیکی */
+.clicker-game{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#ed315222,transparent 55%),linear-gradient(180deg,#0d304b,#092235);text-align:center;overflow:hidden}
+.clicker-game.active{display:flex}
+.clicker-title{font-size:20px;font-weight:900;margin:0 0 8px}
+.clicker-description{font-size:12px;color:#a9c2d1;margin:0 0 28px}
+.watermelon-button{width:155px;height:155px;border:5px solid #ff637c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff8290,#ed3152 55%,#a70e35);box-shadow:0 0 0 9px #ed315220,0 0 45px #ed315255,inset -10px -12px 20px #730d2d55;font-size:76px;cursor:pointer;transition:transform .1s;display:grid;place-items:center;user-select:none}
+.watermelon-button:active{transform:scale(.9)}
+.clicker-points{font-size:13px;font-weight:800;color:#ffcf80;margin-top:24px}
+.clicker-total{font-size:12px;color:#9eb5c5;margin-top:7px}
+.click-effect{position:absolute;pointer-events:none;font-size:25px;font-weight:900;color:#ffe08b;text-shadow:0 2px 10px #000;animation:clickEffect .7s ease-out forwards}
+@keyframes clickEffect{to{opacity:0;transform:translateY(-65px) scale(1.5)}}
+
+/* بازی سوم: فرار هندوانه */
+.escape-game{position:absolute;inset:0;display:none;overflow:hidden;background:linear-gradient(#102e48,#174b65 65%,#0a263a);touch-action:none}
+.escape-game.active{display:block}
+.escape-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(2px 2px at 20% 20%,white 50%,transparent 60%),radial-gradient(1px 1px at 75% 30%,white 50%,transparent 60%),radial-gradient(2px 2px at 45% 12%,white 50%,transparent 60%)}
+.escape-ground{position:absolute;bottom:0;height:45px;left:0;right:0;background:linear-gradient(#16465c,#092235);border-top:2px solid #2b7690}
+.runner{position:absolute;bottom:48px;left:50%;width:48px;height:48px;transform:translateX(-50%);font-size:39px;display:grid;place-items:center;z-index:3;filter:drop-shadow(0 4px 6px #0008)}
+.obstacle{position:absolute;top:-50px;width:42px;height:42px;display:grid;place-items:center;font-size:32px;z-index:2;filter:drop-shadow(0 4px 5px #0008)}
+.escape-hint{position:absolute;top:15px;left:0;right:0;text-align:center;color:#c4d8e3;font-size:11px;pointer-events:none}
+.escape-controls{position:absolute;bottom:52px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:4;pointer-events:none}
+.escape-controls button{pointer-events:auto;width:58px;height:50px;border-radius:14px;border:1px solid #ffffff40;background:#071b2bcc;color:white;font-size:24px;font-family:inherit;touch-action:none}
+.escape-overlay{position:absolute;z-index:6;inset:0;background:#061827bd;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.escape-overlay.hidden{display:none}
+.escape-overlay h2{font-size:25px;margin:8px}
+.escape-overlay p{font-size:12px;color:#c1d1dc;line-height:2;max-width:320px}
+
+/* پلیر موسیقی */
+.music-card{margin-top:18px;border:1px solid #ed315244;background:linear-gradient(145deg,#351626bb,#0b2437ee);border-radius:18px;padding:17px;box-shadow:0 15px 40px #0003}
+.music-heading{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.music-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ed3152,#9d1638);font-size:21px;box-shadow:0 5px 18px #ed315244}
+.music-heading b{display:block;font-size:14px}
+.music-heading small{display:block;font-size:10px;color:#9eb5c5;margin-top:3px}
+.music-track{text-align:center;color:#ffcfda;font-size:12px;font-weight:800;margin:7px 0 12px}
+.music-progress{width:100%;height:6px;background:#ffffff17;border-radius:20px;overflow:hidden;cursor:pointer}
+.music-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ed3152,#ff9b75);border-radius:20px}
+.music-times{display:flex;justify-content:space-between;direction:ltr;color:#8fa9ba;font-size:10px;margin-top:6px}
+.music-controls{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:13px}
+.music-controls button{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff20;background:#ffffff0b;color:#e7f6ff;font-size:17px;cursor:pointer}
+.music-controls .play-btn{width:48px;height:48px;background:linear-gradient(135deg,#ed3152,#b91e42);border:0;color:white;font-size:19px;box-shadow:0 5px 20px #ed315244}
+.music-controls button:active{transform:scale(.93)}
+.music-note{font-size:10px;color:#829cac;text-align:center;margin:12px 0 0}
+
+.game-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 0;color:#9db5c4;font-size:11px}
+.sound-toggle button{background:none;border:0;color:#8dcde1;font-family:inherit;font-size:11px;cursor:pointer}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.mini-card{display:flex;align-items:center;gap:12px;border:1px solid #ffffff16;background:#ffffff08;border-radius:14px;padding:12px}
+.mini-icon{font-size:23px}
+.mini-card b{font-size:12px;display:block}
+.mini-card small{font-size:10px;color:#8fa9ba;display:block;margin-top:3px}
+footer{text-align:center;color:#718b9c;font-size:10px;padding:22px 0 5px}
+footer b{color:#8edcf3}
+footer span{padding:0 7px;color:#ed5268}
+
+@media(max-width:560px){
+.shell{width:calc(100% - 20px);padding-top:14px}
+.intro{padding:28px 0 18px}
+.intro p{font-size:11px}
+.game-card{padding:9px;border-radius:17px}
+.arena{height:390px}
+.stat{padding:7px 8px}
+.stat strong{font-size:16px}
+.stat-label{font-size:10px}
+.bottom-row{grid-template-columns:1fr}
+.game-footer{font-size:10px}
+.moon{right:18%;width:39px;height:39px}
+.watermelon-button{width:140px;height:140px;font-size:68px}
+.game-select-btn{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<main class="shell">
+<header class="topbar">
+<a class="brand" href="#" aria-label="BindexGaming" style="direction:rtl">
+<span><b>با<span>یندکس</span></b><small>گیمینگ</small></span>
+</a>
+<div class="event-pill"><span class="pulse"></span> ویژه شب یلدا</div>
+</header>
+
+<section class="intro">
+<div class="eyebrow">YALDA NIGHT • 2026</div>
+<h1>جشنواره‌ی <em>اناربارون</em></h1>
+<p>بازی کن، امتیاز بگیر و رکوردت رو بساز!</p>
+</section>
+
+<div class="game-selector">
+<button class="game-select-btn active" id="fruit-tab"><span class="game-emoji">🍎</span>اناربارون</button>
+<button class="game-select-btn" id="watermelon-tab"><span class="game-emoji">🍉</span>هندوانه‌کلیک</button>
+<button class="game-select-btn" id="escape-tab"><span class="game-emoji">🏃</span>فرار هندوانه</button>
+</div>
+
+<section class="game-card">
+<div class="hud">
+<div class="stat"><span class="stat-label">امتیاز کل</span><strong id="score">۰</strong></div>
+<div class="stat timer-stat"><span class="stat-label" id="time-label">زمان</span><strong id="time">۶۰</strong></div>
+<div class="stat"><span class="stat-label">رکورد تو</span><strong id="best">۰</strong></div>
+</div>
+
+<div class="arena" id="arena">
+<div class="arena-stars"></div>
+<div class="moon"></div>
+<div class="hill hill-back"></div>
+<div class="hill hill-front"></div>
+<div class="lantern lantern-left">✦</div>
+<div class="lantern lantern-right">✦</div>
+<div class="ground-glow"></div>
+
+<div id="fruit-game">
+<div class="overlay" id="overlay">
+<div class="overlay-icon">🍉</div>
+<h2 id="overlay-title">آماده‌ای؟</h2>
+<p id="overlay-copy">۶۰ ثانیه فرصت داری تا بارون انار رو به جشن امتیاز تبدیل کنی!</p>
+<button id="start" class="primary-btn">شروع بازی</button>
+</div>
+<div class="countdown" id="countdown"></div>
+<div class="combo" id="combo"></div>
+</div>
+
+<div class="clicker-game" id="clicker-game">
+<h2 class="clicker-title">🍉 هندوانه‌کلیک!</h2>
+<p class="clicker-description">روی هندوانه بزن و امتیاز جمع کن!</p>
+<button class="watermelon-button" id="watermelon-button" aria-label="کلیک روی هندوانه">🍉</button>
+<div class="clicker-points">هر کلیک = ۱ امتیاز</div>
+<div class="clicker-total" id="clicker-total">امتیازهای این بازی: ۰</div>
+</div>
+
+<div class="escape-game" id="escape-game">
+<div class="escape-stars"></div>
+<div class="escape-hint">با دکمه‌ها یا کشیدن انگشت، هندوانه را حرکت بده!</div>
+<div class="runner" id="runner">🍉</div>
+<div class="escape-ground"></div>
+<div class="escape-controls">
+<div class="escape-controls" style="display: hidden;">
+<input id="left-btn" type="hidden">
+<input id="right-btn" type="hidden">
+</div>
+</div>
+<div class="escape-overlay" id="escape-overlay">
+<div class="overlay-icon">🍉</div>
+<h2 id="escape-title">فرار هندوانه!</h2>
+<p id="escape-copy">از موانع دوری کن و تا جایی که می‌تونی زنده بمون. هر ثانیه امتیاز می‌گیری!</p>
+<button class="primary-btn" id="escape-start">شروع بازی</button>
+</div>
+</div>
+</div>
+
+<div class="game-footer">
+<span id="game-hint">👆 روی انارها بزن تا بترکن!</span>
+<span class="sound-toggle"><button id="sound">♫ صدا: روشن</button></span>
+</div>
+</section>
+
+<!-- موسیقی خارج از بخش بازی -->
+<section class="music-card">
+<div class="music-heading">
+<div class="music-icon">♫</div>
+<div>
+<b>موسیقی شب یلدا</b>
+<small>همراه با حال‌وهوای یلدایی بایندکس</small>
+</div>
+</div>
+
+<div class="music-track" id="track-name">آهنگ شماره ۱</div>
+<audio id="music-audio" preload="metadata"></audio>
+
+<div class="music-progress" id="music-progress" role="slider" aria-label="موقعیت آهنگ" tabindex="0">
+<div class="music-progress-fill" id="music-fill"></div>
+</div>
+
+<div class="music-times">
+<span id="music-current">0:00</span>
+<span id="music-duration">0:00</span>
+</div>
+
+<div class="music-controls">
+<button id="music-prev" aria-label="آهنگ قبلی">⏮</button>
+<button class="play-btn" id="music-play" aria-label="پخش">▶</button>
+<button id="music-stop" aria-label="توقف">■</button>
+<button id="music-next" aria-label="آهنگ بعدی">⏭</button>
+</div>
+<p class="music-note">برای پخش، روی دکمه پلی بزن.</p>
+</section>
+
+<section class="bottom-row">
+<div class="mini-card"><span class="mini-icon">🍎</span><div><b>هر انار = ۱۰ امتیاز</b><small>زنجیره‌ی ترکوندن بساز و امتیاز اضافه بگیر.</small></div></div>
+<div class="mini-card"><span class="mini-icon">🏆</span><div><b>رکورد مشترک</b><small>امتیاز هر سه بازی با هم جمع می‌شود.</small></div></div>
+<div class="mini-card"><span class="mini-icon">🍉</span><div><b>هر کلیک = ۱ امتیاز</b><small>در بازی هندوانه‌ای بدون محدودیت کلیک کن!</small></div></div>
+<div class="mini-card"><span class="mini-icon">🏃</span><div><b>فرار از موانع</b><small>هر ثانیه زنده ماندن = ۱ امتیاز.</small></div></div>
+</section>
+
+<footer>ساخته‌شده با ❤️ برای شب یلدای <b>BindexGaming</b><span>•</span><small>YALDA 1405</small></footer>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const fa = n => new Intl.NumberFormat('fa-IR').format(n);
+
+const STORE_SCORE='bindex_yalda_score_v1';
+const STORE_BEST='bindex_yalda_best_v1';
+
+let score=Number(localStorage.getItem(STORE_SCORE)||0);
+let best=Number(localStorage.getItem(STORE_BEST)||0);
+
+let currentGame='fruit';
+let running=false;
+let time=60;
+let spawnTimer=null;
+let gameTimer=null;
+let streak=0;
+let lastHit=0;
+let soundOn=true;
+let audioCtx=null;
+
+const arena=$('arena');
+const scoreEl=$('score');
+const bestEl=$('best');
+const timeEl=$('time');
+const timeLabel=$('time-label');
+
+function updateScore(){
+scoreEl.textContent=fa(score);
+localStorage.setItem(STORE_SCORE,String(score));
+if(score>best){
+best=score;
+bestEl.textContent=fa(best);
+localStorage.setItem(STORE_BEST,String(best));
+}
+}
+
+function addPoints(n){
+score+=n;
+updateScore();
+}
+
+function tone(freq=520,duration=.07,type='sine'){
+if(!soundOn)return;
+try{
+audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+const osc=audioCtx.createOscillator();
+const gain=audioCtx.createGain();
+osc.type=type;
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(.055,audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime+duration);
+}catch(_){}
+}
+
+scoreEl.textContent=fa(score);
+bestEl.textContent=fa(best);
+
+/* بازی اول: اناربارون */
+
+function clearFruit(){
+clearInterval(spawnTimer);
+clearInterval(gameTimer);
+spawnTimer=null;
+gameTimer=null;
+arena.querySelectorAll('.pomegranate,.pop,.float-score').forEach(e=>e.remove());
+}
+
+function burst(x,y,points){
+for(let i=0;i<5;i++){
+const p=document.createElement('span');
+p.className='pop';
+p.textContent=['✦','●','✧','◆','✦'][i];
+p.style.left=(x+(Math.random()-.5)*45)+'px';
+p.style.top=(y+(Math.random()-.5)*35)+'px';
+p.style.color=['#ff6b7e','#ffd27e','#ff9eae'][i%3];
+arena.appendChild(p);
+setTimeout(()=>p.remove(),500);
+}
+const label=document.createElement('span');
+label.className='float-score';
+label.textContent='+'+fa(points);
+label.style.left=x+'px';
+label.style.top=y+'px';
+arena.appendChild(label);
+setTimeout(()=>label.remove(),800);
+}
+
+function makePomegranate(){
+if(!running||currentGame!=='fruit')return;
+const fruit=document.createElement('button');
+fruit.className='pomegranate';
+fruit.type='button';
+fruit.setAttribute('aria-label','ترکاندن انار');
+fruit.innerHTML='<span class="fruit"></span><span class="crown"></span>';
+const x=12+Math.random()*Math.max(20,arena.clientWidth-60);
+fruit.style.left=x+'px';
+fruit.style.top='-55px';
+const duration=3100+Math.random()*1700;
+const drift=(Math.random()-.5)*70;
+const start=performance.now();
+let frame;
+function fall(now){
+if(!running||!fruit.isConnected)return;
+const p=Math.min(1,(now-start)/duration);
+fruit.style.top=(-55+p*(arena.clientHeight+75))+'px';
+fruit.style.left=(x+Math.sin(p*Math.PI)*drift)+'px';
+if(p<1)frame=requestAnimationFrame(fall);
+else fruit.remove();
+}
+fruit.addEventListener('pointerdown',e=>{
+e.preventDefault();
+if(!running||!fruit.isConnected)return;
+const r=fruit.getBoundingClientRect();
+const a=arena.getBoundingClientRect();
+const px=r.left-a.left+r.width/2;
+const py=r.top-a.top+r.height/2;
+fruit.remove();
+cancelAnimationFrame(frame);
+const now=Date.now();
+streak=now-lastHit<1300?streak+1:1;
+lastHit=now;
+const points=10+Math.min(20,Math.max(0,streak-1)*2);
+addPoints(points);
+$('combo').textContent=streak>1?`${fa(streak)} زنجیره! +${fa(points)}`:'';
+burst(px,py,points);
+tone(420+Math.min(streak,8)*65,.09,'triangle');
+});
+arena.appendChild(fruit);
+requestAnimationFrame(fall);
+}
+
+function endFruit(){
+running=false;
+clearFruit();
+time=0;
+timeEl.textContent=fa(0);
+$('overlay-title').textContent='آفرین! 🎉';
+$('overlay-copy').textContent=`بازی تموم شد؛ امتیاز کل تو ${fa(score)} است.`;
+$('start').textContent='بازی دوباره';
+$('overlay').classList.remove('hidden');
+tone(660,.2);
+}
+
+function startFruit(){
+clearFruit();
+time=60;
+streak=0;
+lastHit=0;
+running=true;
+timeEl.textContent=fa(time);
+$('combo').textContent='';
+$('overlay').classList.add('hidden');
+spawnTimer=setInterval(makePomegranate,850);
+gameTimer=setInterval(()=>{
+if(!running||currentGame!=='fruit')return;
+time--;
+timeEl.textContent=fa(time);
+if(time<=0)endFruit();
+},1000);
+makePomegranate();
+setTimeout(()=>{if(running&&currentGame==='fruit')makePomegranate()},350);
+}
+
+/* بازی دوم: هندوانه کلیکی */
+
+let watermelonScore=0;
+
+$('watermelon-button').addEventListener('click',()=>{
+if(currentGame!=='clicker')return;
+watermelonScore++;
+addPoints(1);
+$('clicker-total').textContent='امتیازهای این بازی: '+fa(watermelonScore);
+const effect=document.createElement('span');
+effect.className='click-effect';
+effect.textContent='+۱';
+const r=$('watermelon-button').getBoundingClientRect();
+const a=arena.getBoundingClientRect();
+effect.style.left=(r.left-a.left+r.width/2)+'px';
+effect.style.top=(r.top-a.top+r.height/2)+'px';
+arena.appendChild(effect);
+setTimeout(()=>effect.remove(),750);
+tone(550+Math.random()*180,.07);
+});
+
+/* بازی سوم: فرار هندوانه */
+
+const escape=$('escape-game');
+const runner=$('runner');
+let escapeRunning=false;
+let escapeScore=0;
+let playerX=50;
+let obstacles=[];
+let obstacleTimer=null;
+let escapeLoop=null;
+let lastEscapeTime=0;
+let lastObstacle=0;
+let moveDirection=0;
+let pointerDown=false;
+let touchStartX=null;
+
+function clearEscape(){
+escapeRunning=false;
+cancelAnimationFrame(escapeLoop);
+clearInterval(obstacleTimer);
+obstacles.forEach(o=>o.el.remove());
+obstacles=[];
+}
+
+function spawnObstacle(){
+if(!escapeRunning)return;
+const el=document.createElement('div');
+el.className='obstacle';
+el.textContent=['🪨','🌵','🔥'][Math.floor(Math.random()*3)];
+const x=5+Math.random()*85;
+el.style.left=x+'%';
+escape.appendChild(el);
+obstacles.push({el,x,y:-50});
+}
+
+function endEscape(){
+clearEscape();
+$('escape-title').textContent='برخورد کردی! 💥';
+$('escape-copy').textContent=`امتیاز این دور: ${fa(escapeScore)}. امتیاز کل تو: ${fa(score)}. دوباره تلاش کن!`;
+$('escape-start').textContent='تلاش دوباره';
+$('escape-overlay').classList.remove('hidden');
+tone(180,.25,'sawtooth');
+}
+
+function startEscape(){
+clearEscape();
+escapeScore=0;
+playerX=50;
+moveDirection=0;
+runner.style.left=playerX+'%';
+timeLabel.textContent='امتیاز دور';
+timeEl.textContent=fa(escapeScore);
+$('escape-overlay').classList.add('hidden');
+escapeRunning=true;
+lastEscapeTime=performance.now();
+lastObstacle=0;
+escapeLoop=requestAnimationFrame(updateEscape);
+}
+
+function updateEscape(now){
+if(!escapeRunning)return;
+const dt=Math.min((now-lastEscapeTime)/1000,.05);
+lastEscapeTime=now;
+
+playerX+=moveDirection*48*dt;
+playerX=Math.max(5,Math.min(95,playerX));
+runner.style.left=playerX+'%';
+
+if(now-lastObstacle>850){
+spawnObstacle();
+lastObstacle=now;
+}
+
+for(let i=obstacles.length-1;i>=0;i--){
+const o=obstacles[i];
+o.y+=175*dt;
+o.el.style.top=o.y+'px';
+
+const playerRect=runner.getBoundingClientRect();
+const obstacleRect=o.el.getBoundingClientRect();
+
+if(
+playerRect.left<obstacleRect.right-7&&
+playerRect.right>obstacleRect.left+7&&
+playerRect.top<obstacleRect.bottom-7&&
+playerRect.bottom>obstacleRect.top+7
+){
+endEscape();
+return;
+}
+
+if(o.y>escape.clientHeight){
+o.el.remove();
+obstacles.splice(i,1);
+}
+}
+
+if(now-(window._escapePointTime||0)>=1000){
+window._escapePointTime=now;
+escapeScore++;
+addPoints(1);
+timeEl.textContent=fa(escapeScore);
+}
+
+escapeLoop=requestAnimationFrame(updateEscape);
+}
+
+function setDirection(d){moveDirection=d}
+
+$('left-btn').addEventListener('pointerdown',e=>{e.preventDefault();setDirection(-1)});
+$('right-btn').addEventListener('pointerdown',e=>{e.preventDefault();setDirection(1)});
+['pointerup','pointercancel','pointerleave'].forEach(event=>{
+$('left-btn').addEventListener(event,()=>{if(moveDirection===-1)setDirection(0)});
+$('right-btn').addEventListener(event,()=>{if(moveDirection===1)setDirection(0)});
+});
+
+escape.addEventListener('pointerdown',e=>{
+if(!escapeRunning)return;
+pointerDown=true;
+touchStartX=e.clientX;
+});
+
+escape.addEventListener('pointermove',e=>{
+if(!pointerDown||!escapeRunning)return;
+const r=escape.getBoundingClientRect();
+playerX=Math.max(5,Math.min(95,((e.clientX-r.left)/r.width)*100));
+runner.style.left=playerX+'%';
+});
+
+['pointerup','pointercancel','pointerleave'].forEach(event=>{
+escape.addEventListener(event,()=>{pointerDown=false});
+});
+
+document.addEventListener('keydown',e=>{
+if(!escapeRunning)return;
+if(e.key==='ArrowLeft'||e.key==='a')setDirection(-1);
+if(e.key==='ArrowRight'||e.key==='d')setDirection(1);
+});
+
+document.addEventListener('keyup',e=>{
+if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))setDirection(0);
+});
+
+$('escape-start').addEventListener('click',startEscape);
+
+/* تعویض بازی */
+
+function switchGame(game){
+if(game===currentGame)return;
+clearFruit();
+clearEscape();
+currentGame=game;
+
+$('fruit-tab').classList.toggle('active',game==='fruit');
+$('watermelon-tab').classList.toggle('active',game==='clicker');
+$('escape-tab').classList.toggle('active',game==='escape');
+
+$('fruit-game').style.display=game==='fruit'?'block':'none';
+$('clicker-game').classList.toggle('active',game==='clicker');
+escape.classList.toggle('active',game==='escape');
+
+if(game==='fruit'){
+timeLabel.textContent='زمان';
+time=60;
+timeEl.textContent=fa(time);
+$('game-hint').textContent='👆 روی انارها بزن تا بترکن!';
+$('overlay-title').textContent='آماده‌ای؟';
+$('overlay-copy').textContent='۶۰ ثانیه فرصت داری تا بارون انار رو به جشن امتیاز تبدیل کنی!';
+$('start').textContent='شروع بازی';
+$('overlay').classList.remove('hidden');
+}else if(game==='clicker'){
+timeLabel.textContent='زمان';
+timeEl.textContent='∞';
+$('game-hint').textContent='🍉 هر کلیک روی هندوانه یک امتیاز!';
+}else{
+timeLabel.textContent='امتیاز دور';
+timeEl.textContent=fa(escapeScore);
+$('game-hint').textContent='🏃 از موانع دوری کن!';
+$('escape-overlay').classList.remove('hidden');
+}
+}
+
+$('fruit-tab').addEventListener('click',()=>switchGame('fruit'));
+$('watermelon-tab').addEventListener('click',()=>switchGame('clicker'));
+$('escape-tab').addEventListener('click',()=>switchGame('escape'));
+$('start').addEventListener('click',startFruit);
+
+$('sound').addEventListener('click',()=>{
+soundOn=!soundOn;
+$('sound').textContent='♫ صدا: '+(soundOn?'روشن':'خاموش');
+if(soundOn)tone();
+});
+
+/* پخش‌کننده موسیقی
+   لینک آهنگ‌ها را در قسمت src وارد کن.
+   برای آهنگ بعدی، یک مورد دیگر به آرایه اضافه کن.
+*/
+
+const playlist=[
+{title:'شب طولانی',src:'https://dl.musicdel.ir/Music/98/05/Music/Ali%20Molaei%20%E2%80%93%20Shabe%20Toolani%20(128).mp3'},
+{title:'فال خوش',src:'https://dl.musicdel.ir/Music/99/09/Music/Amir%20Azimi%20-%20Faale%20Khosh%20(128).mp3'},
+];
+
+const audio=$('music-audio');
+let trackIndex=0;
+
+function loadTrack(index,autoplay=false){
+trackIndex=(index+playlist.length)%playlist.length;
+const track=playlist[trackIndex];
+$('track-name').textContent=track.title;
+audio.src=track.src;
+audio.load();
+$('music-fill').style.width='0%';
+$('music-current').textContent='0:00';
+$('music-duration').textContent='0:00';
+if(autoplay&&track.src)playMusic();
+}
+
+function playMusic(){
+if(!audio.src||audio.src===location.href){
+$('track-name').textContent='ابتدا لینک آهنگ را در کد وارد کن';
+return;
+}
+audio.play().then(()=>{
+$('music-play').textContent='Ⅱ';
+}).catch(()=>{
+$('track-name').textContent='پخش نشد؛ لینک آهنگ را بررسی کن';
+});
+}
+
+function formatTime(seconds){
+if(!Number.isFinite(seconds))return '0:00';
+const m=Math.floor(seconds/60);
+const s=Math.floor(seconds%60);
+return m+':'+String(s).padStart(2,'0');
+}
+
+$('music-play').addEventListener('click',()=>{
+if(audio.paused)playMusic();
+else{
+audio.pause();
+$('music-play').textContent='▶';
+}
+});
+
+$('music-stop').addEventListener('click',()=>{
+audio.pause();
+audio.currentTime=0;
+$('music-play').textContent='▶';
+});
+
+$('music-prev').addEventListener('click',()=>loadTrack(trackIndex-1,true));
+$('music-next').addEventListener('click',()=>loadTrack(trackIndex+1,true));
+
+audio.addEventListener('timeupdate',()=>{
+if(!audio.duration)return;
+$('music-fill').style.width=(audio.currentTime/audio.duration*100)+'%';
+$('music-current').textContent=formatTime(audio.currentTime);
+});
+
+audio.addEventListener('loadedmetadata',()=>{
+$('music-duration').textContent=formatTime(audio.duration);
+});
+
+audio.addEventListener('ended',()=>loadTrack(trackIndex+1,true));
+
+$('music-progress').addEventListener('click',e=>{
+if(!audio.duration)return;
+const r=e.currentTarget.getBoundingClientRect();
+const ratio=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+audio.currentTime=ratio*audio.duration;
+});
+
+$('music-progress').addEventListener('keydown',e=>{
+if(!audio.duration)return;
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+e.preventDefault();
+const direction=e.key==='ArrowRight'?1:-1;
+audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+direction*5));
+}
+});
+
+loadTrack(0);
+
+})();
+</script>
+</body>
+</html>
