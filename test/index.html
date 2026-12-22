@@ -22,7 +22,6 @@
           bottom: 24px;
           left: 24px;
           width: 340px;
-          height: 210px;
           z-index: 99999;
           overflow: hidden;
           border-radius: 16px;
@@ -30,17 +29,13 @@
           box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
       }
   
-      .bindex-donation-card iframe {
+      .bindex-donation-card .daramet-embed-donate {
           width: 100%;
-          height: 100%;
-          border: none;
-          display: block;
       }
   
       @media (max-width: 600px) {
           .bindex-donation-card {
               width: 280px;
-              height: 175px;
               bottom: 15px;
               left: 15px;
           }
@@ -48,11 +43,9 @@
   </style>
   
   <div class="bindex-donation-card">
-      <iframe
-          src="https://panel.daramet.com/overlays/goal?t=f195e2093f02fa81d6e7c911528549add132549dc4d314a9"
-          title="BINDEX GAMING Donation Goal"
-          loading="lazy"
-          allowtransparency="true">
-      </iframe>
+      <div class="daramet-embed-donate" id="23930">
+          <script src="https://daramet.com/embed/script.js"></script>
+      </div>
   </div>
-</body></html>
+</body>
+</html>
