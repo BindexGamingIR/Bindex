@@ -11,4 +11,48 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script><script defer src="app.js"></script>
 </head>
-<body data-page="home"><div id="app"></div></body></html>
+<body data-page="home">
+  <!-- App Card -->
+  <div id="app"></div>
+  
+  <!-- BINDEX GAMING Donation Floating Card -->
+  <style>
+      .bindex-donation-card {
+          position: fixed;
+          bottom: 24px;
+          left: 24px;
+          width: 340px;
+          height: 210px;
+          z-index: 99999;
+          overflow: hidden;
+          border-radius: 16px;
+          background: transparent;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+      }
+  
+      .bindex-donation-card iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
+          display: block;
+      }
+  
+      @media (max-width: 600px) {
+          .bindex-donation-card {
+              width: 280px;
+              height: 175px;
+              bottom: 15px;
+              left: 15px;
+          }
+      }
+  </style>
+  
+  <div class="bindex-donation-card">
+      <iframe
+          src="https://panel.daramet.com/overlays/goal?t=f195e2093f02fa81d6e7c911528549add132549dc4d314a9"
+          title="BINDEX GAMING Donation Goal"
+          loading="lazy"
+          allowtransparency="true">
+      </iframe>
+  </div>
+</body></html>
